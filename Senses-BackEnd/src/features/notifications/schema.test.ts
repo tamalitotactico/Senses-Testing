@@ -1,0 +1,39 @@
+import { describe, it, expect } from "vitest"
+import { createNotificationSchema } from "./schema"
+
+/**
+ * Catálogo de Pruebas — HU-0006 (CA3 — infraestructura de tiempo real)
+ * Validación del esquema de creación de notificación.
+ */
+const validBody = {
+  title: "Horario ocupado",
+  message: "El bloque acaba de ser reservado",
+  type: "APPOINTMENT_CONFLICT",
+  userId: "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+}
+
+const parse = (body: Record<string, unknown>) => createNotificationSchema.safeParse({ body })
+
+describe("createNotificationSchema", () => {
+  it("válido: body completo", () => {
+    expect(parse(validBody).success).toBe(true)
+  })
+
+  it("válido: type es opcional", () => {
+    const { type, ...withoutType } = validBody
+    void type
+    expect(createNotificationSchema.safeParse({ body: withoutType }).success).toBe(true)
+  })
+
+  it("inválido: título vacío", () => {
+    expect(parse({ ...validBody, title: "" }).success).toBe(false)
+  })
+
+  it("inválido: mensaje vacío", () => {
+    expect(parse({ ...validBody, message: "" }).success).toBe(false)
+  })
+
+  it("inválido: userId no es UUID", () => {
+    expect(parse({ ...validBody, userId: "123" }).success).toBe(false)
+  })
+})
