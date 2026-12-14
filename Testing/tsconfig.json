@@ -1,0 +1,23 @@
+{
+  // Solo para el editor (autocompletado / ir a definición en los tests).
+  // Vitest y Playwright resuelven los alias con sus propias configs.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": false,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "types": ["vitest/globals", "node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["../Front/frontend_project_centropsicologico_pisw2025-main/src/*"],
+      "@back/*": ["../Back/src/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["**/node_modules", "performance"]
+}

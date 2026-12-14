@@ -1,33 +1,23 @@
-# Dependencies
+# Dependencias (Testing/unit/*/node_modules son junctions hacia Front/ y Back/)
 node_modules/
-**/node_modules/
 
-# Build output
-dist/
-build/
-dist-ssr/
-generated/
-
-# Environment / secrets
+# Secretos: copia persistente del .env del backend
+Testing/env/
 .env
 .env.*
-*.pem
-*.key
 
-# Logs
-logs/
+# Salidas generadas por las corridas (cobertura, reporte Playwright, capturas, sesiones)
+Testing/reports/
+Testing/performance/results/*.json
+Testing/performance/results/lighthouse/
+
+# Logs / editor / SO
 *.log
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
-
-# Editor / OS
 .idea/
 .vscode/*
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
 
-# Local uploads / db
-uploads/
-postgres/
+# Archivos subidos por las pruebas
+Testing/uploads/

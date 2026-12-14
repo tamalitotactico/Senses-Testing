@@ -1,0 +1,17 @@
+{
+  "githubUser": "tamalitotactico",
+  "frontend": {
+    "repo": "https://github.com/GonzaloRail/Senses-Frontend.git",
+    "branch": "main",
+    "dir": "Front",
+    "appDir": "Front/frontend_project_centropsicologico_pisw2025-main",
+    "url": "http://localhost:5173"
+  },
+  "backend": {
+    "repo": "https://github.com/dpacoria21/Senses-BackEnd.git",
+    "branch": "main",
+    "dir": "Back",
+    "appDir": "Back",
+    "url": "http://localhost:5000"
+  }
+}
